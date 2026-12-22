@@ -1,30 +1,15 @@
 <template>
-  <header class="mb-12 flex max-w-2xl flex-col items-center text-center">
-    <div class="mb-4 flex items-center gap-2" aria-hidden="true">
-      <span class="h-2 w-2 rounded-full bg-[#1688dc]"></span>
-      <span class="h-px w-12 bg-[#1688dc]/45"></span>
-      <span class="h-2 w-2 rounded-full border-2 border-[#1688dc]"></span>
-    </div>
-    <h2 class="text-3xl font-bold tracking-tight text-[#14243b] lg:text-5xl">
-      {{ title }}
-    </h2>
-    <p class="mt-4 text-lg leading-relaxed text-slate-600 md:text-xl">
-      {{ description }}
-    </p>
-  </header>
+  <h2 class="mb-5 text-[15px] font-normal">
+    <span class="text-term-green" aria-hidden="true">$ </span>
+    <span aria-hidden="true">{{ command }}</span>
+    <span class="sr-only">{{ title }}</span>
+    <span class="ml-3 text-term-muted" aria-hidden="true"># {{ title }}</span>
+  </h2>
 </template>
 
-<script>
-export default {
-  props: {
-    title: {
-      type: String,
-      required: true,
-    },
-    description: {
-      type: String,
-      required: true,
-    },
-  },
-};
+<script setup>
+defineProps({
+  command: { type: String, required: true },
+  title: { type: String, required: true },
+});
 </script>

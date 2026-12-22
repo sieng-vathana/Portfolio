@@ -1,57 +1,23 @@
 <template>
-  <section id="skills" class="flex w-full flex-col items-center py-24">
-    <SectionHeading
-      title="Skills & tech stack"
-      description="Tools and technologies I use to build web applications"
-    />
-
-    <!-- Skills Grid -->
-    <ul
-      class="mx-auto grid w-full max-w-6xl grid-cols-2 items-stretch gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
-    >
-
-      <!-- Frontend -->
-      <SkillCard icon="vscode-icons:file-type-html" name="HTML5" />
-      <SkillCard icon="vscode-icons:file-type-css2" name="CSS3" />
-      <SkillCard icon="vscode-icons:file-type-js-official" name="JavaScript (ES6)" />
-      <SkillCard icon="vscode-icons:file-type-vue" name="Vue.js" />
-      <SkillCard icon="devicon:tailwindcss" name="Tailwind CSS" />
-      <SkillCard icon="devicon:bootstrap" name="Bootstrap" />
-      <SkillCard icon="devicon:jquery" name="jQuery" />
-
-      <!-- Backend -->
-      <SkillCard icon="logos:php" name="PHP" />
-      <SkillCard icon="logos:laravel" name="Laravel" />
-      <SkillCard icon="logos:spring-icon" name="Spring Boot" />
-      <SkillCard icon="devicon:csharp" name="C#" />
-      <SkillCard icon="simple-icons:dotnet" name="ASP.NET Core" />
-      <SkillCard icon="mdi:api" name="REST API" />
-      <SkillCard icon="logos:python" name="Python" />
-
-      <!-- Databases -->
-      <SkillCard icon="devicon:microsoftsqlserver" name="SQL Server" />
-      <SkillCard icon="devicon:mysql" name="MySQL" />
-      <SkillCard icon="devicon:oracle" name="Oracle" />
-
-      <!-- Tools & DevOps -->
-      <SkillCard icon="logos:git-icon" name="Git" />
-      <SkillCard icon="logos:github-icon" name="GitHub" />
-      <SkillCard icon="logos:github-actions" name="GitHub Actions" />
-      <SkillCard icon="devicon:postman" name="Postman" />
-      <SkillCard icon="logos:docker-icon" name="Docker" />
-      <SkillCard icon="logos:ubuntu" name="Ubuntu" />
-
-      <!-- Design -->
-      <SkillCard icon="logos:figma" name="Figma" />
-    </ul>
+  <section id="skills" class="mt-20">
+    <SectionHeading command="cat stack.json" title="Skills" />
+    <dl class="space-y-2 border-l-2 border-term-line pl-6 text-[15px]">
+      <div v-for="group in stack" :key="group.key" class="sm:flex sm:gap-3">
+        <dt class="shrink-0 sm:w-28">"{{ group.key }}":</dt>
+        <dd class="text-term-green">[{{ group.items.map((item) => `"${item}"`).join(", ") }}]</dd>
+      </div>
+    </dl>
   </section>
 </template>
 
-<script>
+<script setup>
 import SectionHeading from "./SectionHeading.vue";
-import SkillCard from "./SkillCard.vue";
 
-export default {
-  components: { SectionHeading, SkillCard },
-};
+const stack = [
+  { key: "backend", items: ["Spring Boot", "Laravel", "ASP.NET Core", "Django", "PHP", "C#", "Python", "REST API"] },
+  { key: "frontend", items: ["Vue.js", "JavaScript (ES6)", "Tailwind CSS", "Bootstrap", "jQuery", "HTML5", "CSS3"] },
+  { key: "database", items: ["Oracle", "SQL Server", "MySQL"] },
+  { key: "devops", items: ["Docker", "GitHub Actions", "Ubuntu", "Git", "GitHub", "Postman"] },
+  { key: "design", items: ["Figma"] },
+];
 </script>

@@ -1,17 +1,24 @@
 @import "tailwindcss";
 
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --color-term-bg: #0d1110;
+  --color-term-surface: #111715;
+  --color-term-line: #27322d;
+  --color-term-line-strong: #3a4a42;
+  --color-term-text: #d6e2d9;
+  --color-term-soft: #b3c2b8;
+  --color-term-muted: #8fa197;
+  --color-term-green: #5ee39a;
+}
+
 :root {
-  color: #14243b;
-  background: #f7f9fc;
-  font-family: "Source Sans 3", sans-serif;
+  color-scheme: dark;
+  color: var(--color-term-text);
+  background: var(--color-term-bg);
+  font-family: var(--font-mono);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --portfolio-ink: #14243b;
-  --portfolio-muted: #5f6f82;
-  --portfolio-blue: #1688dc;
-  --portfolio-blue-dark: #086daf;
-  --portfolio-surface: #ffffff;
-  --portfolio-line: #dbe6ef;
 }
 
 * {
@@ -22,21 +29,14 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #f7f9fc;
-  color: var(--portfolio-ink);
+  background: var(--color-term-bg);
+  color: var(--color-term-text);
+  line-height: 1.65;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
-}
-
-h1,
-h2,
-h3,
-nav,
-button {
-  font-family: "Archivo Narrow", sans-serif;
 }
 
 a,
@@ -46,12 +46,12 @@ button {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 3px solid rgba(22, 136, 220, 0.45);
+  outline: 2px solid var(--color-term-green);
 }
 
 ::selection {
-  background: rgba(22, 136, 220, 0.2);
-  color: var(--portfolio-ink);
+  background: var(--color-term-green);
+  color: var(--color-term-bg);
 }
 
 .skip-link {
@@ -61,8 +61,8 @@ button:focus-visible {
   z-index: 100;
   transform: translateY(-150%);
   border-radius: 0.5rem;
-  background: var(--portfolio-ink);
-  color: white;
+  background: var(--color-term-green);
+  color: var(--color-term-bg);
   padding: 0.65rem 1rem;
   font-weight: 700;
   transition: transform 180ms ease;
