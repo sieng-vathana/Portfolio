@@ -20,7 +20,7 @@
       </article>
     </div>
     <a
-      href="https://github.com/VathanaProgrammer?tab=repositories"
+      href="https://github.com/sieng-vathana?tab=repositories"
       target="_blank"
       rel="noopener noreferrer"
       class="mt-6 inline-block rounded-md border border-term-line-strong px-5 py-3 text-[15px] hover:border-term-green"

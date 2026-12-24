@@ -24,6 +24,6 @@ const links = [
   { label: "telegram", href: "https://t.me/VATHANA1234" },
   { label: "linkedin", href: "https://www.linkedin.com/in/vathana-sieng-307599350/" },
   { label: "facebook", href: "https://www.facebook.com/vathana1234" },
-  { label: "github", href: "https://github.com/VathanaProgrammer" },
+  { label: "github", href: "https://github.com/sieng-vathana" },
 ];
 </script>
